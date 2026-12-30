@@ -14,7 +14,7 @@ export default async function Home(){
  <section className="hero">
  <div><span className="eyebrow"><i/>2022 Cohort</span>
  <h1>EngineerKit</h1>
- <p>{readme.split("\n").find(s=>s.startsWith("EngineerKit is "))}</p>
+ <p>This app aims to recreate the EngineerKit experience of the late 2022 cohort as closely as possible. Work through the original lessons, exercises, and reflection questions at your own pace.</p>
  <div className="heroActions"><Link className="primary" href={next?pathFor(next):"/progress"}>{!next?"View progress":Object.keys(state).length?"Continue learning":"Start learning"} <ArrowRight size={19}/></Link>
  <a className="mapLink" href={readme.match(/href="([^"]+)"/)![1]} target="_blank" rel="noreferrer">Open learning map <ArrowUpRight size={18}/></a></div></div>
  <img className="studio" src="/studio.svg" alt="Retro blue computer with a code symbol, coffee mug and plant"/>

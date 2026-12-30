@@ -15,7 +15,7 @@ export default async function LessonPage({params}:{params:Promise<{id:string}>})
  const next=lessons[lessons.indexOf(lesson)+1]
  const user=await current(),state=await progress()
  const answers=user?Object.fromEntries(db().prepare("SELECT prompt,value FROM answers JOIN prompts ON prompt=prompts.id WHERE user=? AND lesson=?").all(user.id,id).map(r=>[r.prompt,r.value])):{}
- const files=user?db().prepare("SELECT id,name FROM attachments WHERE user=? AND lesson=?").all(user.id,id) as Attachment[]:[]
+ const files=user?db().prepare("SELECT id,name FROM attachments WHERE user=? AND lesson=?").all(user.id,id).map(row=>({...row})) as Attachment[]:[]
  return <div className="lesson">
  <aside><Link className="back" href={"/modules/"+m.id}>← Module {pad(m.number)}</Link><h3>{m.name}</h3>
  {m.lessons.map((l,i)=><Link key={l.id} aria-current={l.id===id?"page":undefined} className="side" href={pathFor(l.id)}>{state[l.id]==="completed"?<CheckCircle2 size={17}/>:<b>{pad(i+1)}</b>}{l.topic}</Link>)}

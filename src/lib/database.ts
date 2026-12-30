@@ -60,6 +60,7 @@ export function curriculum(conn=db()):Module[]{
  if(!list.length)return preview??=parseArchive()
  const lessons=conn.prepare("SELECT * FROM lessons ORDER BY position").all()
  const prompts=conn.prepare("SELECT id,lesson,kind,html,hint FROM prompts ORDER BY position").all()
- const groups=Object.groupBy(prompts,p=>String(p.lesson))
+ // SQLite returns null-prototype rows. React requires plain objects at the client boundary.
+ const groups=Object.groupBy(prompts.map(row=>({...row})),p=>String(p.lesson))
  return list.map(m=>({...JSON.parse(String(m.info)),lessons:lessons.filter(l=>l.module===m.id).map(l=>({...JSON.parse(String(l.info)),prompts:groups[String(l.id)]||[]}))}))
 }

@@ -23,7 +23,7 @@ export default function Header({modules,name}:{modules:Summary[],name?:string}){
  },[])
  const items=modules.flatMap(m=>[{title:m.name,detail:"Module",href:"/modules/"+m.id},...m.lessons.map(l=>({title:l.topic,detail:l.exercise,href:pathFor(l.id)}))])
  return <header><div className="container top row">
- <Link className="brand" href="/" onClick={close}><img src="/book.svg" alt="" width="37" height="37"/>EngineerKit</Link>
+ <Link className="brand" href="/" onClick={close}><img src="/book.svg" alt="" width="37" height="37"/>EngineerKit 2022</Link>
  <nav className={menu?"open":""}>{[["/","Home"],["/overview","Overview"],["/exercises","Exercises"],["/progress","My progress"]].map(([href,label])=><Link key={href} onClick={close} href={href} aria-current={path===href?"page":undefined}>{label}</Link>)}</nav>
  <div className="actions">
  <button className="searchButton" aria-label="Search curriculum" onClick={()=>{close();query("");dialog.current?.showModal()}}><Search size={18}/><span>Search</span><kbd>⌘ K</kbd></button>

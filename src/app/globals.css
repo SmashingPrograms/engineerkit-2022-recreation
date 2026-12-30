@@ -22,7 +22,7 @@ small{color:var(--muted)}
 .row{justify-content:space-between}
 header{border-bottom:1px solid var(--line);background:white;position:relative;z-index:4}
 .top{height:78px}
-.brand{font-size:25px;font-weight:600;gap:9px;letter-spacing:-.045em}
+.brand{font-size:25px;font-weight:600;gap:9px;letter-spacing:-.045em;white-space:nowrap}
 nav{gap:32px;margin-left:44px;margin-right:auto;height:100%;font-size:14px;color:#465268;font-weight:550}
 nav a{height:100%;display:grid;align-items:center;position:relative}
 nav a[aria-current],nav a:hover,.back:hover,.mapLink:hover{color:var(--green)}
@@ -177,7 +177,7 @@ aside h3{margin:12px 0 21px}
 @media(max-width:680px){
  .container{width:91%}
  .top{height:66px}
- .brand{font-size:20px;gap:5px}
+ .brand{font-size:clamp(16px,4.8vw,20px);gap:5px}
  .brand img{width:30px;height:30px}
  .actions{gap:9px}
  .loginButton,.avatar{height:34px;font-size:13px}
@@ -216,3 +216,10 @@ aside h3{margin:12px 0 21px}
  .lesson article{min-width:0}
  .lesson h1,.reading h1{overflow-wrap:anywhere}
 }
+
+@media(max-width:370px){
+ .top,.top .actions{gap:6px}
+ .loginButton{padding:0 9px}
+ .brand img{width:24px;height:24px}
+}
+.lesson .prose table td:first-child{width:22%;overflow-wrap:normal;min-width:100px}
