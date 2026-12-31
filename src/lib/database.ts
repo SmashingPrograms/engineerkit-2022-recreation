@@ -13,6 +13,8 @@ export function open(file:string){
  PRAGMA busy_timeout=5000;
  PRAGMA journal_mode=WAL;
  CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT UNIQUE COLLATE NOCASE, password TEXT NOT NULL);
+ CREATE TABLE IF NOT EXISTS github_accounts(user INTEGER PRIMARY KEY REFERENCES users(id), github INTEGER NOT NULL, login TEXT NOT NULL, token TEXT NOT NULL);
+ CREATE TABLE IF NOT EXISTS github_repos(user INTEGER REFERENCES users(id), github INTEGER, module TEXT REFERENCES modules(id), repo INTEGER NOT NULL, auto INTEGER DEFAULT 0, hashes TEXT DEFAULT '{}', head TEXT, status TEXT, PRIMARY KEY(user,github,module));
  CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user INTEGER REFERENCES users(id), expires INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS modules(id TEXT PRIMARY KEY, position INTEGER, info TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS lessons(id TEXT PRIMARY KEY,module TEXT REFERENCES modules(id),position INTEGER,info TEXT NOT NULL);

@@ -223,3 +223,9 @@ aside h3{margin:12px 0 21px}
  .brand img{width:24px;height:24px}
 }
 .lesson .prose table td:first-child{width:22%;overflow-wrap:normal;min-width:100px}
+.accounts .panel{margin:20px 0;overflow-wrap:anywhere}
+.accounts .actions,.accounts .row{flex-wrap:wrap}
+.accounts input[name=message]{width:100%;margin-bottom:15px}
+.accounts .outline{margin:0}
+.accounts .text{display:inline-block;margin-top:12px}
+.accounts .panel:target{border-color:var(--green)}

@@ -29,17 +29,18 @@ export default function Workbook({lesson,initial,signed,completed,attachments,ne
  const version=useRef(0)
  const snapshot=useRef({answers,complete:done})
  const dirty=useRef(false)
- function save(){
+ function save(submit=false){
   clearTimeout(pending.current)
   if(!signed||!dirty.current)return queue.current
-  const body=JSON.stringify(snapshot.current)
+  const body=JSON.stringify({...snapshot.current,submit})
   const revision=version.current
   notify("Saving…")
   queue.current=queue.current.then(async()=>{
    try{
     const response=await fetch(endpoint,{method:"POST",headers:{...headers,"content-type":"application/json"},body})
     if(!response.ok)throw Error(await response.text())
-    if(version.current===revision){dirty.current=false;notify("Saved")}
+    const {sync}=await response.json()
+    if(version.current===revision){dirty.current=false;notify(sync?"Saved · GitHub · "+sync:"Saved")}
    }catch(e){notify(e instanceof Error?e.message:"Save failed")}
   })
   return queue.current
@@ -129,7 +130,7 @@ export default function Workbook({lesson,initial,signed,completed,attachments,ne
  </>}
  {tab===3&&<><h2>Reflection</h2><p>Reflect on your experience independently or discuss it with a mentor.</p>{fields("reflection")}
  <p>Completion is self-assessed. You can revisit your saved answers at any time.</p>
- {signed?<button className="primary" disabled={busy} onClick={async()=>{change(answers,!done);await save();if(!dirty.current)router.refresh();else setDone(done)}}><CheckCircle2 size={18}/>{done?"Reopen lesson":"Submit & complete lesson"}</button>:<Link className="primary" href={"/login?next="+pathFor(lesson.id)}>Sign in to submit</Link>}</>}
+ {signed?<button className="primary" disabled={busy} onClick={async()=>{loading(true);change(answers,!done);await save(!done);loading(false);if(!dirty.current)router.refresh();else setDone(done)}}><CheckCircle2 size={18}/>{done?"Reopen lesson":"Submit & complete lesson"}</button>:<Link className="primary" href={"/login?next="+pathFor(lesson.id)}>Sign in to submit</Link>}</>}
  <div className="row lessonFoot"><Link href="https://discord.gg/bDVYvG3Czd" target="_blank">Discord help ↗</Link>
  {tab<3?<button className="text" onClick={()=>select(tab+1)}>{sections[tab+1]} <ArrowRight size={18}/></button>:<Link href={next?pathFor(next):"/progress"}>{next?"Next lesson":"My progress"} →</Link>}</div>
  </>

@@ -1,3 +1,4 @@
+import {publish} from "@/lib/github"
 import {randomUUID} from "node:crypto"
 import {current} from "@/lib/session"
 import {db,transaction} from "@/lib/database"
@@ -30,5 +31,7 @@ export async function POST(req:Request,{params}: {params:Promise<{lesson:string}
  for(const [key,v] of rows)up.run(user.id,key,v)
  touch.run(user.id,lesson,body.complete?"completed":"started",Date.now())
  })
- return Response.json({saved:true})
+ const mod=conn.prepare("SELECT module FROM lessons WHERE id=?").get(lesson)
+ const sync=body.submit===true&&body.complete&&mod?await publish(user.id,String(mod.module),true):""
+ return Response.json({saved:true,sync})
 }
